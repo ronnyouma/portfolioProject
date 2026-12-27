@@ -29,9 +29,26 @@ header {
     padding: 16px 24px;
 }
 
-.navigation {
+.header-inner {
     max-width: 1080px;
     margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.header-inner .logo {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.navigation {
+    flex: 1;
 }
 
 .navigation ul {
