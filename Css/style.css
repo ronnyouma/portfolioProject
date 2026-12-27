@@ -22,11 +22,16 @@ a {
     color: inherit;
 }
 
+a:focus-visible {
+    outline: 3px solid #36034a;
+    outline-offset: 2px;
+}
+
 /* Header and navigation */
 header {
     background-color: #ece9e9;
     border-bottom: 1px solid #d8d4d4;
-    padding: 16px 24px;
+    padding: 16px clamp(16px, 3vw, 24px);
 }
 
 .header-inner {
@@ -69,22 +74,23 @@ header {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.navigation a:hover {
+.navigation a:hover,
+.navigation a:active {
     background-color: #8eb3e7;
     color: #b03060;
 }
 
 /* Main layout */
 .container {
-    padding: 20px;
+    padding: clamp(12px, 2.5vw, 20px);
 }
 
 .about,
 #projects,
 #contact {
     max-width: 1080px;
-    margin: 30px auto;
-    padding: 32px;
+    margin: clamp(16px, 3vw, 30px) auto;
+    padding: clamp(18px, 3vw, 32px);
     background-color: #ece9e9;
     border-radius: 10px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
@@ -100,10 +106,11 @@ header {
 
 .container1 {
     flex: 1;
+    min-width: 0;
 }
 
 #name {
-    font-size: 2.5rem;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
     margin-bottom: 10px;
     color: #222222;
 }
@@ -114,6 +121,7 @@ header {
 }
 
 .about h1 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
     margin-bottom: 16px;
     line-height: 1.3;
     color: #2a2a2a;
@@ -125,15 +133,17 @@ header {
 }
 
 .about p {
-    font-size: 1.1rem;
+    font-size: clamp(1rem, 1.5vw, 1.1rem);
     line-height: 1.8;
     max-width: 620px;
     color: #333333;
+    overflow-wrap: break-word;
 }
 
 .about-container img {
     width: 320px;
-    min-width: 260px;
+    max-width: 100%;
+    flex-shrink: 0;
     border-radius: 50%;
     border: 6px solid #ffffff;
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
@@ -142,7 +152,7 @@ header {
 /* Projects section */
 #projects h1,
 #contact h1 {
-    font-size: 2rem;
+    font-size: clamp(1.6rem, 3vw, 2rem);
     margin-bottom: 24px;
     color: #222222;
     text-align: center;
@@ -169,15 +179,18 @@ header {
 .project1 p,
 .project2 p {
     flex: 1;
+    min-width: 0;
     font-size: 1rem;
     line-height: 1.8;
     color: #333333;
+    overflow-wrap: break-word;
 }
 
 .project1 img,
 .project2 img {
     width: 360px;
-    min-width: 260px;
+    max-width: 100%;
+    flex-shrink: 0;
     border-radius: 10px;
     border: 3px solid #d3d0d0;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
@@ -196,7 +209,8 @@ header {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.project-list a:hover {
+.project-list a:hover,
+.project-list a:active {
     background-color: #ffffff;
     color: #1f6b3a;
 }
@@ -204,9 +218,10 @@ header {
 /* Contact section */
 #contact p {
     text-align: center;
-    font-size: 1.05rem;
+    font-size: clamp(1rem, 1.5vw, 1.05rem);
     margin: 18px 0;
     color: #333333;
+    overflow-wrap: break-word;
 }
 
 #contact a {
@@ -222,7 +237,8 @@ header {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-#contact a:hover {
+#contact a:hover,
+#contact a:active {
     background-color: #7fffd4;
     color: #111111;
 }
@@ -239,4 +255,127 @@ footer p {
     text-align: center;
     color: #333333;
     font-size: 0.95rem;
+    overflow-wrap: break-word;
+}
+
+/* Responsive layouts */
+
+/* Tablets and smaller laptops: stack side-by-side content */
+@media (max-width: 900px) {
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 24px;
+    }
+
+    .container1 {
+        width: 100%;
+    }
+
+    .about p {
+        margin: 0 auto;
+    }
+
+    .about-container img {
+        width: clamp(180px, 40vw, 260px);
+    }
+
+    .project1,
+    .project2 {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        gap: 16px;
+    }
+
+    .project1 img,
+    .project2 img {
+        order: -1;
+        width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+}
+
+/* Phones: compact header, wrapping nav, full-width controls */
+@media (max-width: 600px) {
+    header {
+        padding: 12px 16px;
+    }
+
+    .header-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 16px;
+    }
+
+    .header-inner .logo {
+        width: 36px;
+        height: 36px;
+    }
+
+    .navigation ul {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .navigation a {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+
+    #projects h1,
+    #contact h1 {
+        margin-bottom: 16px;
+    }
+
+    .about-container img {
+        width: min(200px, 60vw);
+        border-width: 4px;
+    }
+
+    .project1,
+    .project2 {
+        padding: 16px;
+    }
+
+    .project-list a {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+        padding: 10px 20px;
+    }
+
+    #contact p {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin: 14px 0;
+    }
+
+    #contact a {
+        margin-left: 0;
+    }
+
+    footer {
+        padding: 18px 16px;
+        margin-top: 16px;
+    }
+}
+
+/* Very narrow screens */
+@media (max-width: 360px) {
+    .navigation a {
+        padding: 8px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    a {
+        transition: none;
+    }
 }
